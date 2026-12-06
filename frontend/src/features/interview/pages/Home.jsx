@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router'
 
 const Home = () => {
 
-   const { loading, generateReport } = useInterview()
+   const { loading, generateReport, reports} = useInterview()
    const [ jobDescription, setJobDescription ] = useState("")
    const [ selfDescription, setSelfDescription ] = useState("")
    const resumeInputRef = useRef()
@@ -17,6 +17,14 @@ const Home = () => {
     const data = await generateReport ({ jobDescription, selfDescription, resumeFile })
     navigate(`/interview/${Date._id}`)
    }
+
+       if (loading) {
+        return (
+            <main className='loading-screen'>
+                <h1>Loading your interview plan...</h1>
+            </main>
+        )
+    }
 
     return (   
           <div className='home-page'>
